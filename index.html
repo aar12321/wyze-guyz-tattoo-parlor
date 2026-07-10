@@ -1,0 +1,729 @@
+<!--
+  Wyze Guyz Tattoo Parlor — El Paso TX
+  Assumptions:
+  1. Hours are placeholders — owner confirms.
+  2. Service prices are placeholders for layout.
+  3. Art direction: Charcoal + gold classic tattoo parlor (layout variant 2).
+  4. Gallery slots are labeled placeholders for real photos.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wyze Guyz Tattoo Parlor | Tattoo studio in El Paso TX</title>
+  <meta name="description" content="Wyze Guyz Tattoo Parlor — Tattoo studio in El Paso TX. Call (915) 231-6677.">
+  <meta property="og:title" content="Wyze Guyz Tattoo Parlor | Tattoo studio in El Paso TX">
+  <meta property="og:description" content="Wyze Guyz Tattoo Parlor — Tattoo studio in El Paso TX. Call (915) 231-6677.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141210'/%3E%3Ccircle cx='16' cy='17' r='7' fill='%23D4A017'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #141210;
+      --ink-soft: color-mix(in srgb, #141210 85%, #fff);
+      --ink-rgb: 20, 18, 16;
+      --paper: #FAF7F2;
+      --paper-dim: #EFE8DC;
+      --accent: #D4A017;
+      --accent-deep: #B8860B;
+      --secondary: #8B1E3F;
+      --muted: #6B5E52;
+      --max: 1100px;
+      --radius: 12px;
+      --font-display: "Libre Baskerville", system-ui, sans-serif;
+      --font-body: "Source Sans 3", system-ui, sans-serif;
+      --hero-bg: radial-gradient(circle at 80% 20%, #D4A01755, transparent 40%),linear-gradient(180deg, #141210 0%, color-mix(in srgb, #141210 80%, #000) 100%);
+      --hero-pattern: repeating-linear-gradient(-45deg, transparent, transparent 12px, #D4A01722 12px, #D4A01722 13px);
+      --hero-orb: linear-gradient(145deg, #8B1E3F, #D4A017);
+    }
+    .hero__pattern { background-size: 48px 48px, 64px 64px; }
+    
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+  overflow-x: hidden;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+ul { list-style: none; }
+address { font-style: normal; }
+.skip {
+  position: absolute; left: -9999px; top: 0; z-index: 1000;
+  background: var(--accent); color: #fff; padding: 0.75rem 1rem;
+}
+.skip:focus { left: 1rem; top: 1rem; }
+.wrap { width: min(100% - 2rem, var(--max)); margin-inline: auto; }
+
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(var(--ink-rgb), 0.94);
+  backdrop-filter: blur(12px);
+  color: var(--paper);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.nav__inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.85rem 0; width: min(100% - 2rem, var(--max)); margin-inline: auto;
+}
+.nav__brand {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 1.05rem; letter-spacing: -0.02em; line-height: 1.15;
+}
+.nav__brand small {
+  display: block; font-family: var(--font-body); font-size: 0.65rem;
+  font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent); margin-top: 0.15rem;
+}
+.nav__toggle {
+  display: flex; flex-direction: column; gap: 5px; padding: 0.5rem;
+  min-width: 44px; min-height: 44px; align-items: center; justify-content: center;
+}
+.nav__toggle span {
+  display: block; width: 22px; height: 2px; background: var(--paper); border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.nav.is-open .nav__toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav.is-open .nav__toggle span:nth-child(2) { opacity: 0; }
+.nav.is-open .nav__toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.nav__links {
+  display: none; position: absolute; top: 100%; left: 0; right: 0;
+  background: var(--ink); padding: 0.5rem 1rem 1.25rem;
+  flex-direction: column; gap: 0.25rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.nav.is-open .nav__links { display: flex; }
+.nav__links a {
+  padding: 0.75rem 0.5rem; font-weight: 600; font-size: 0.95rem; border-radius: 8px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.nav__links a:hover, .nav__links a:focus-visible {
+  background: rgba(255,255,255,0.08); color: var(--accent); outline: none;
+}
+.nav__cta {
+  display: none; background: var(--accent); color: var(--ink);
+  font-weight: 800; font-size: 0.875rem; padding: 0.65rem 1.1rem; border-radius: 999px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.nav__cta:hover, .nav__cta:focus-visible {
+  background: var(--accent-deep); transform: translateY(-1px); outline: none;
+}
+@media (min-width: 800px) {
+  .nav__toggle { display: none; }
+  .nav__links {
+    display: flex; position: static; flex-direction: row; align-items: center;
+    gap: 0.15rem; background: transparent; padding: 0; border: none;
+  }
+  .nav__links a { padding: 0.5rem 0.75rem; font-size: 0.9rem; }
+  .nav__cta { display: inline-flex; }
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  font-weight: 800; font-size: 0.95rem; padding: 0.9rem 1.4rem; border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  min-height: 48px;
+}
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.btn--primary {
+  background: var(--accent); color: var(--ink);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+}
+.btn--primary:hover { background: var(--accent-deep); transform: translateY(-2px); }
+.btn--ghost {
+  background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.45);
+}
+.btn--ghost:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+.btn--dark { background: var(--ink); color: var(--paper); }
+.btn--dark:hover { background: var(--ink-soft); transform: translateY(-2px); }
+.btn--outline { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+.btn--outline:hover { background: var(--ink); color: var(--paper); }
+
+.hero {
+  position: relative; min-height: min(92vh, 760px);
+  display: flex; align-items: flex-end; color: #fff; overflow: hidden;
+  background: var(--hero-bg);
+}
+.hero--split { align-items: center; }
+.hero__pattern {
+  position: absolute; inset: 0; opacity: 0.14; pointer-events: none;
+  background-image: var(--hero-pattern);
+}
+.hero__orb {
+  position: absolute; right: -6%; top: 10%;
+  width: min(48vw, 380px); height: min(48vw, 380px);
+  border-radius: 50%; background: var(--hero-orb);
+  opacity: 0.5; animation: floatOrb 8s ease-in-out infinite; pointer-events: none;
+}
+@keyframes floatOrb {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-18px) rotate(2deg); }
+}
+.hero__content {
+  position: relative; z-index: 2;
+  width: min(100% - 2rem, var(--max)); margin: 0 auto;
+  padding: 5.5rem 0 3.5rem;
+}
+.hero__eyebrow {
+  display: inline-block; font-size: 0.75rem; font-weight: 800;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  margin-bottom: 0.75rem; animation: riseIn 0.8s ease both;
+}
+.hero__title {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(2.4rem, 8vw, 4.6rem); line-height: 0.98;
+  letter-spacing: -0.03em; margin-bottom: 1rem; max-width: 14ch;
+  animation: riseIn 0.9s ease 0.05s both;
+}
+.hero__title em { font-style: italic; color: var(--accent); }
+.hero__lead {
+  font-size: clamp(1.05rem, 2.4vw, 1.25rem); max-width: 36ch;
+  color: rgba(255,255,255,0.88); margin-bottom: 1.75rem; font-weight: 500;
+  animation: riseIn 0.9s ease 0.12s both;
+}
+.hero__actions {
+  display: flex; flex-wrap: wrap; gap: 0.75rem;
+  animation: riseIn 0.9s ease 0.2s both;
+}
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hours {
+  background: var(--accent); color: var(--ink);
+  padding: 1.75rem 0; border-bottom: 3px solid var(--ink);
+}
+.hours__inner { display: grid; gap: 1.25rem; }
+.hours__label {
+  font-family: var(--font-display); font-size: 1.5rem; font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.hours__note { font-size: 0.85rem; font-weight: 600; opacity: 0.8; margin-top: 0.25rem; }
+.hours__grid { display: grid; gap: 0.45rem; }
+.hours__row {
+  display: flex; justify-content: space-between; gap: 1rem;
+  font-weight: 600; font-size: 0.95rem; padding: 0.3rem 0;
+  border-bottom: 1px dashed rgba(0,0,0,0.2);
+}
+.hours__row:last-child { border-bottom: none; }
+.hours__row span:last-child { font-weight: 800; white-space: nowrap; }
+.hours__row--closed span:last-child { color: var(--secondary); }
+@media (min-width: 700px) {
+  .hours__inner { grid-template-columns: 1fr 1.4fr; align-items: center; gap: 2.5rem; }
+  .hours__grid { grid-template-columns: 1fr 1fr; gap: 0.35rem 2rem; }
+}
+
+.section { padding: 4.5rem 0; }
+.section--ink { background: var(--ink); color: var(--paper); }
+.section--dim { background: var(--paper-dim); }
+.section__eyebrow {
+  display: inline-block; font-size: 0.75rem; font-weight: 800;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+  margin-bottom: 0.65rem;
+}
+.section--ink .section__eyebrow { color: var(--accent); }
+.section__title {
+  font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 0.75rem;
+}
+.section__lead {
+  max-width: 42ch; color: var(--muted); font-weight: 500; margin-bottom: 2.25rem;
+}
+.section--ink .section__lead { color: rgba(255,255,255,0.7); }
+
+.cards {
+  display: grid; gap: 1rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 560px) { .cards { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+.card {
+  background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: var(--radius);
+  padding: 1.35rem; box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,0.1); }
+.section--ink .card {
+  background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.12); color: var(--paper);
+}
+.card__title {
+  font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 0.45rem;
+}
+.card__desc { font-size: 0.95rem; color: var(--muted); font-weight: 500; }
+.section--ink .card__desc { color: rgba(255,255,255,0.75); }
+.card__price {
+  display: inline-block; margin-top: 0.85rem; font-weight: 800; color: var(--accent);
+}
+
+.menu__cats { display: grid; gap: 2.5rem; }
+@media (min-width: 800px) { .menu__cats { grid-template-columns: 1fr 1fr; gap: 2.5rem 3rem; } }
+.menu__cat-title {
+  font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 1rem;
+  padding-bottom: 0.5rem; border-bottom: 3px solid var(--accent); display: inline-block;
+}
+.menu__list { display: grid; gap: 0.85rem; }
+.menu__item {
+  display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 1rem;
+  padding: 0.85rem 0; border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+.menu__item-name { font-weight: 800; }
+.menu__item-price { font-weight: 800; color: var(--accent); white-space: nowrap; }
+.menu__item-desc { grid-column: 1 / -1; font-size: 0.92rem; color: var(--muted); }
+.menu__note {
+  margin-top: 2rem; padding: 1rem 1.15rem; background: var(--paper-dim);
+  border-left: 4px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 0.9rem; color: var(--muted); font-weight: 500;
+}
+
+.gallery__grid {
+  display: grid; gap: 1rem; grid-template-columns: 1fr;
+}
+@media (min-width: 560px) { .gallery__grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { .gallery__grid { grid-template-columns: repeat(3, 1fr); } }
+.gallery__slot {
+  aspect-ratio: 4/3; border-radius: var(--radius); overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 1.5rem;
+  border: 2px dashed rgba(0,0,0,0.18);
+  background: linear-gradient(145deg, var(--paper), var(--paper-dim) 40%, color-mix(in srgb, var(--accent) 35%, var(--paper-dim)));
+  transition: transform 0.3s ease, box-shadow 0.3s ease; color: var(--ink);
+}
+.gallery__slot:nth-child(2) { background: linear-gradient(145deg, var(--paper), color-mix(in srgb, var(--secondary) 30%, var(--paper))); }
+.gallery__slot:nth-child(3) { background: linear-gradient(145deg, var(--paper-dim), color-mix(in srgb, var(--accent) 45%, #fff)); }
+.gallery__slot:nth-child(4) { background: linear-gradient(160deg, #fff, var(--paper-dim)); }
+.gallery__slot:nth-child(5) { background: linear-gradient(145deg, var(--paper), color-mix(in srgb, var(--ink) 15%, var(--paper))); }
+.gallery__slot:nth-child(6) { background: linear-gradient(145deg, var(--paper-dim), color-mix(in srgb, var(--accent) 25%, var(--secondary))); }
+.gallery__slot:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,0.12); }
+.gallery__icon { width: 40px; height: 40px; margin-bottom: 0.75rem; opacity: 0.7; }
+.gallery__label { font-weight: 800; font-size: 0.95rem; margin-bottom: 0.35rem; }
+.gallery__hint { font-size: 0.8rem; font-weight: 600; color: var(--muted); max-width: 22ch; }
+
+.about__grid { display: grid; gap: 2rem; }
+@media (min-width: 800px) { .about__grid { grid-template-columns: 1.3fr 1fr; gap: 3rem; } }
+.about__copy p { margin-bottom: 1rem; max-width: 48ch; font-weight: 500; }
+.about__panel {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius); padding: 1.5rem;
+}
+.about__panel h3 {
+  font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 0.75rem; color: var(--accent);
+}
+.about__panel li {
+  display: flex; gap: 0.65rem; align-items: flex-start;
+  font-size: 0.95rem; font-weight: 500; margin-bottom: 0.65rem;
+  color: rgba(255,255,255,0.85);
+}
+.about__panel li svg { flex-shrink: 0; margin-top: 0.15rem; color: var(--accent); }
+
+.contact__grid { display: grid; gap: 2rem; }
+@media (min-width: 800px) { .contact__grid { grid-template-columns: 1fr 1.1fr; } }
+.contact__card {
+  background: #fff; border-radius: var(--radius); padding: 1.75rem;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.1); border: 1px solid rgba(0,0,0,0.08);
+}
+.contact__card h3 { font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 1rem; }
+.contact__row { margin-bottom: 1rem; }
+.contact__row strong {
+  display: block; font-size: 0.75rem; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--muted); margin-bottom: 0.2rem;
+}
+.contact__row a {
+  font-weight: 700; border-bottom: 2px solid var(--accent);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.contact__row a:hover, .contact__row a:focus-visible {
+  color: var(--accent-deep); border-color: var(--accent-deep); outline: none;
+}
+.contact__map {
+  border-radius: var(--radius); min-height: 280px;
+  border: 2px dashed rgba(0,0,0,0.18);
+  background:
+    linear-gradient(160deg, var(--paper-dim), color-mix(in srgb, var(--accent) 18%, var(--paper))),
+    repeating-linear-gradient(-45deg, transparent, transparent 12px, rgba(0,0,0,0.03) 12px, rgba(0,0,0,0.03) 24px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 2rem; gap: 1rem;
+}
+.contact__map p { font-weight: 600; color: var(--muted); max-width: 28ch; font-size: 0.95rem; }
+
+.cta {
+  background: var(--accent); padding: 4rem 0; text-align: center; color: var(--ink);
+}
+.cta__title {
+  font-family: var(--font-display); font-size: clamp(1.85rem, 4.5vw, 2.75rem);
+  font-weight: 700; letter-spacing: -0.03em; margin-bottom: 0.65rem;
+}
+.cta__lead {
+  font-weight: 600; margin-bottom: 1.75rem; max-width: 36ch; margin-inline: auto; opacity: 0.85;
+}
+.cta__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+
+.faq__list { display: grid; gap: 0.65rem; max-width: 720px; }
+.faq__item {
+  border: 1px solid rgba(0,0,0,0.1); border-radius: var(--radius); background: #fff; overflow: hidden;
+}
+.faq__q {
+  width: 100%; text-align: left; padding: 1.1rem 1.25rem; font-weight: 800;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 52px;
+}
+.faq__q:hover, .faq__q:focus-visible { color: var(--accent-deep); outline: none; }
+.faq__icon { width: 20px; height: 20px; flex-shrink: 0; transition: transform 0.25s ease; color: var(--accent); }
+.faq__item.is-open .faq__icon { transform: rotate(45deg); }
+.faq__a { display: none; padding: 0 1.25rem 1.15rem; color: var(--muted); font-weight: 500; font-size: 0.95rem; }
+.faq__item.is-open .faq__a { display: block; }
+
+.footer {
+  background: var(--ink); color: rgba(255,255,255,0.75); padding: 3rem 0 2rem;
+}
+.footer__grid { display: grid; gap: 2rem; margin-bottom: 2rem; }
+@media (min-width: 700px) { .footer__grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+.footer__brand {
+  font-family: var(--font-display); font-size: 1.45rem; color: #fff; margin-bottom: 0.5rem;
+}
+.footer h4 {
+  font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--accent); margin-bottom: 0.75rem; font-weight: 800;
+}
+.footer a { display: block; font-weight: 600; margin-bottom: 0.45rem; transition: color 0.2s ease; }
+.footer a:hover, .footer a:focus-visible { color: var(--accent); outline: none; }
+.footer__bottom {
+  padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1);
+  font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between;
+}
+
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+.why__grid {
+  display: grid; gap: 1rem;
+}
+@media (min-width: 700px) { .why__grid { grid-template-columns: repeat(3, 1fr); } }
+.why__item {
+  padding: 1.25rem; border-radius: var(--radius);
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+}
+.why__item h3 { font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 0.4rem; color: var(--accent); }
+.why__item p { color: rgba(255,255,255,0.78); font-size: 0.95rem; font-weight: 500; }
+
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a class="nav__brand" href="#top">
+        Wyze Guyz Tattoo Parlor
+        <small>El Paso TX</small>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav__links" id="nav-menu" aria-label="Primary">
+        <a href="#services">Services</a>
+<a href="#hours">Hours</a>
+<a href="#gallery">Gallery</a>
+<a href="#about">About</a>
+<a href="#faq">FAQ</a>
+      </nav>
+      <a class="nav__cta" href="tel:+19152316677">Call us</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero__pattern" aria-hidden="true"></div>
+      <div class="hero__orb" aria-hidden="true"></div>
+      <div class="hero__content">
+        <p class="hero__eyebrow">Tattoo studio · El Paso TX</p>
+        <h1 class="hero__title">Ink with intention in El Paso TX</h1>
+        <p class="hero__lead">Custom tattoos, clean shops, and artists who listen — book a consult.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="tel:+19152316677">Call (915) 231-6677</a>
+          <a class="btn btn--ghost" href="#services">See services</a>
+        </div>
+      </div>
+    </section>
+    <section class="hours" id="hours">
+      <div class="wrap hours__inner">
+        <div>
+          <h2 class="hours__label">Hours</h2>
+          <p class="hours__note">Placeholder hours — confirm when you book.</p>
+        </div>
+        <div class="hours__grid"><div class="hours__row hours__row--closed"><span>Monday</span><span>Closed</span></div>
+<div class="hours__row"><span>Tuesday</span><span>9:00 AM – 7:00 PM</span></div>
+<div class="hours__row"><span>Wednesday</span><span>9:00 AM – 7:00 PM</span></div>
+<div class="hours__row"><span>Thursday</span><span>9:00 AM – 7:00 PM</span></div>
+<div class="hours__row"><span>Friday</span><span>9:00 AM – 8:00 PM</span></div>
+<div class="hours__row"><span>Saturday</span><span>8:00 AM – 6:00 PM</span></div>
+<div class="hours__row"><span>Sunday</span><span>10:00 AM – 4:00 PM</span></div></div>
+      </div>
+    </section>
+    <section class="section" id="services">
+      <div class="wrap">
+        <p class="section__eyebrow reveal">What we offer</p>
+        <h2 class="section__title reveal">Services</h2>
+        <p class="section__lead reveal">Placeholder prices for layout — confirm when you book.</p>
+        <div class="cards"><article class="card reveal">
+          <h3 class="card__title">Custom Tattoos</h3>
+          <p class="card__desc">Original designs drawn for your idea and placement.</p>
+          <span class="card__price">Quote</span>
+        </article>
+<article class="card reveal">
+          <h3 class="card__title">Black &amp; Grey</h3>
+          <p class="card__desc">Clean contrast and smooth shading.</p>
+          <span class="card__price">Quote</span>
+        </article>
+<article class="card reveal">
+          <h3 class="card__title">Color Work</h3>
+          <p class="card__desc">Bold or soft color — artist-dependent.</p>
+          <span class="card__price">Quote</span>
+        </article>
+<article class="card reveal">
+          <h3 class="card__title">Cover-Ups</h3>
+          <p class="card__desc">Thoughtful redesigns over old ink.</p>
+          <span class="card__price">Quote</span>
+        </article>
+<article class="card reveal">
+          <h3 class="card__title">Touch-Ups</h3>
+          <p class="card__desc">Refresh healed work when needed.</p>
+          <span class="card__price">Ask</span>
+        </article>
+<article class="card reveal">
+          <h3 class="card__title">Consult</h3>
+          <p class="card__desc">Bring references — we&#x27;ll talk size, placement, and price.</p>
+          <span class="card__price">Free</span>
+        </article></div>
+      </div>
+    </section>
+    <section class="section section--ink" id="about">
+      <div class="wrap about__grid">
+        <div class="about__copy reveal">
+          <p class="section__eyebrow">About</p>
+          <h2 class="section__title">Wyze Guyz Tattoo Parlor in El Paso TX</h2>
+          <p>Local tattoo studio built for the neighborhood — clear booking, real care, and a place that feels welcoming.</p>
+          <p>Call ahead, stop by when the door's open, and leave looking (or feeling) better than you walked in.</p>
+        </div>
+        <aside class="about__panel reveal">
+          <h3>Why book here</h3>
+          <ul>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Local El Paso TX favorite</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Friendly, skilled team</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Easy to call and book</li>
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Clear next steps</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+    <section class="section section--dim" id="gallery">
+      <div class="wrap">
+        <p class="section__eyebrow reveal">The look</p>
+        <h2 class="section__title reveal">Gallery</h2>
+        <p class="section__lead reveal">Photo slots ready for real work.</p>
+        <div class="gallery__grid"><div class="gallery__slot reveal">
+          <svg class="gallery__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="4" y="8" width="32" height="24" rx="3" stroke="currentColor" stroke-width="2"/>
+            <circle cx="20" cy="20" r="6" stroke="currentColor" stroke-width="2"/>
+            <circle cx="30" cy="14" r="2" fill="currentColor"/>
+          </svg>
+          <p class="gallery__label">Photo: Custom piece</p>
+          <p class="gallery__hint">Replace with your real photo</p>
+        </div>
+<div class="gallery__slot reveal">
+          <svg class="gallery__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="4" y="8" width="32" height="24" rx="3" stroke="currentColor" stroke-width="2"/>
+            <circle cx="20" cy="20" r="6" stroke="currentColor" stroke-width="2"/>
+            <circle cx="30" cy="14" r="2" fill="currentColor"/>
+          </svg>
+          <p class="gallery__label">Photo: Black &amp; grey</p>
+          <p class="gallery__hint">Replace with your real photo</p>
+        </div>
+<div class="gallery__slot reveal">
+          <svg class="gallery__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="4" y="8" width="32" height="24" rx="3" stroke="currentColor" stroke-width="2"/>
+            <circle cx="20" cy="20" r="6" stroke="currentColor" stroke-width="2"/>
+            <circle cx="30" cy="14" r="2" fill="currentColor"/>
+          </svg>
+          <p class="gallery__label">Photo: Color work</p>
+          <p class="gallery__hint">Replace with your real photo</p>
+        </div>
+<div class="gallery__slot reveal">
+          <svg class="gallery__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="4" y="8" width="32" height="24" rx="3" stroke="currentColor" stroke-width="2"/>
+            <circle cx="20" cy="20" r="6" stroke="currentColor" stroke-width="2"/>
+            <circle cx="30" cy="14" r="2" fill="currentColor"/>
+          </svg>
+          <p class="gallery__label">Photo: Shop interior</p>
+          <p class="gallery__hint">Replace with your real photo</p>
+        </div>
+<div class="gallery__slot reveal">
+          <svg class="gallery__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="4" y="8" width="32" height="24" rx="3" stroke="currentColor" stroke-width="2"/>
+            <circle cx="20" cy="20" r="6" stroke="currentColor" stroke-width="2"/>
+            <circle cx="30" cy="14" r="2" fill="currentColor"/>
+          </svg>
+          <p class="gallery__label">Photo: Artist station</p>
+          <p class="gallery__hint">Replace with your real photo</p>
+        </div>
+<div class="gallery__slot reveal">
+          <svg class="gallery__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="4" y="8" width="32" height="24" rx="3" stroke="currentColor" stroke-width="2"/>
+            <circle cx="20" cy="20" r="6" stroke="currentColor" stroke-width="2"/>
+            <circle cx="30" cy="14" r="2" fill="currentColor"/>
+          </svg>
+          <p class="gallery__label">Photo: Healed work</p>
+          <p class="gallery__hint">Replace with your real photo</p>
+        </div></div>
+      </div>
+    </section>
+    <section class="section" id="contact">
+      <div class="wrap">
+        <p class="section__eyebrow reveal">Find us</p>
+        <h2 class="section__title reveal">Location &amp; contact</h2>
+        <div class="contact__grid">
+          <div class="contact__card reveal">
+            <h3>Wyze Guyz Tattoo Parlor</h3>
+            <div class="contact__row">
+            <strong>Address</strong>
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=3012+N+Lee+Trevino+Dr+Ste+B%2C+El+Paso+TX+79936" target="_blank" rel="noopener noreferrer">3012 N Lee Trevino Dr Ste B, El Paso TX 79936</a>
+          </div>
+<div class="contact__row">
+            <strong>Phone</strong>
+            <a href="tel:+19152316677">(915) 231-6677</a>
+          </div>
+            <p style="margin-top:1rem;">
+              <a class='btn btn--primary' href='tel:+19152316677'>Call to book</a>
+              <a class="btn btn--outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=3012+N+Lee+Trevino+Dr+Ste+B%2C+El+Paso+TX+79936" target="_blank" rel="noopener noreferrer" style="margin-left:0.5rem;">Directions</a>
+            </p>
+          </div>
+          <div class="contact__map reveal">
+            <p>Map placeholder for 3012 N Lee Trevino Dr Ste B, El Paso TX 79936.</p>
+            <a class="btn btn--outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=3012+N+Lee+Trevino+Dr+Ste+B%2C+El+Paso+TX+79936" target="_blank" rel="noopener noreferrer">Open in Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="cta">
+      <div class="wrap">
+        <h2 class="cta__title reveal">Ready for new ink?</h2>
+        <p class="cta__lead reveal">Call and grab your spot.</p>
+        <div class="cta__actions reveal">
+          <a class='btn btn--dark' href='tel:+19152316677'>Call (915) 231-6677</a>
+          <a class="btn btn--outline" href="#services">View services</a>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="faq">
+      <div class="wrap">
+        <p class="section__eyebrow reveal">FAQ</p>
+        <h2 class="section__title reveal">Quick answers</h2>
+        <div class="faq__list"><div class="faq__item reveal">
+          <button class="faq__q" type="button" aria-expanded="false">
+            Do I need an appointment?
+            <svg class="faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="faq__a">Booking ahead is best — call (915) 231-6677 to grab a spot.</div>
+        </div>
+<div class="faq__item reveal">
+          <button class="faq__q" type="button" aria-expanded="false">
+            Are prices on this site final?
+            <svg class="faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="faq__a">Prices here are placeholders for layout. Confirm when you book.</div>
+        </div>
+<div class="faq__item reveal">
+          <button class="faq__q" type="button" aria-expanded="false">
+            Where are you located?
+            <svg class="faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="faq__a">3012 N Lee Trevino Dr Ste B, El Paso TX 79936.</div>
+        </div>
+<div class="faq__item reveal">
+          <button class="faq__q" type="button" aria-expanded="false">
+            What should I bring?
+            <svg class="faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <div class="faq__a">Any inspiration photos, pet records, or insurance info that applies — ask when you call.</div>
+        </div></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <p class="footer__brand">Wyze Guyz Tattoo Parlor</p>
+          <p>Tattoo studio serving El Paso TX — call or stop by.</p>
+        </div>
+        <div>
+          <h4>Visit</h4>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;destination=3012+N+Lee+Trevino+Dr+Ste+B%2C+El+Paso+TX+79936" target="_blank" rel="noopener noreferrer">3012 N Lee Trevino Dr Ste B, El Paso TX 79936</a><a href="tel:+19152316677">(915) 231-6677</a>
+        </div>
+        <div>
+          <h4>On this site</h4>
+          <a href="#services">Services</a>
+<a href="#gallery">Gallery</a>
+<a href="#contact">Contact</a>
+<a href="#faq">FAQ</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; <span id="year"></span> Wyze Guyz Tattoo Parlor. All rights reserved.</span>
+        <span>El Paso TX</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+
+(function () {
+  var nav = document.getElementById("nav");
+  var toggle = nav.querySelector(".nav__toggle");
+  var links = nav.querySelectorAll(".nav__links a");
+  var year = document.getElementById("year");
+  if (year) year.textContent = String(new Date().getFullYear());
+  function setOpen(open) {
+    nav.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  toggle.addEventListener("click", function () { setOpen(!nav.classList.contains("is-open")); });
+  links.forEach(function (link) { link.addEventListener("click", function () { setOpen(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+  document.querySelectorAll(".faq__q").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var item = btn.closest(".faq__item");
+      var open = !item.classList.contains("is-open");
+      document.querySelectorAll(".faq__item").forEach(function (el) {
+        el.classList.remove("is-open");
+        el.querySelector(".faq__q").setAttribute("aria-expanded", "false");
+      });
+      if (open) { item.classList.add("is-open"); btn.setAttribute("aria-expanded", "true"); }
+    });
+  });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add("is-visible"); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("is-visible"); });
+  }
+})();
+
+  </script>
+</body>
+</html>
